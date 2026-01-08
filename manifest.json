@@ -1,0 +1,15 @@
+{
+  "name": "Knowledge Quest",
+  "short_name": "Quiz Adventure",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#000",
+  "theme_color": "#ff0000",
+  "icons": [
+    {
+      "src": "images/icon-512jpg",
+      "sizes": "512x512",
+      "type": "image/jpg"
+    }
+  ]
+}

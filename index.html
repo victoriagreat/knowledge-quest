@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge Quest - Quiz Adventure</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="images/icon-512.jpg">
+  <link rel="icon" href="images/icon-512.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="start-screen">
+    <h1>Knowledge Quest</h1>
+    <p>Embark on an adventure through mystical lands by answering quizzes!</p>
+    <button onclick="startGame()">Start Game</button>
+  </div>
+
+  <div id="game-screen" style="display: none;">
+    <canvas id="gameCanvas"></canvas>
+    <div id="ui-overlay">
+      <div id="level-info"></div>
+      <div id="lives"></div>
+      <div id="score"></div>
+      <div id="question"></div>
+      <div id="options"></div>
+      <div id="timer"></div>
+    </div>
+  </div>
+
+  <div id="game-over" style="display: none;">
+    <h1>Game Over</h1>
+    <p>Score: <span id="final-score"></span></p>
+    <button onclick="restartGame()">Play Again</button>
+  </div>
+
+  <div id="victory" style="display: none;">
+    <h1>Victory!</h1>
+    <p>You conquered all lands! Score: <span id="victory-score"></span></p>
+    <button onclick="restartGame()">Play Again</button>
+  </div>
+
+  <audio id="success-sound" src="sounds/success.mp3"></audio>
+  <audio id="failure-sound" src="sounds/failure.mp3"></audio>
+
+  <script src="script.js"></script>
+  <script src="sw.js"></script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js');
+    });
+  }
+</script>
+</body>
+</html>
